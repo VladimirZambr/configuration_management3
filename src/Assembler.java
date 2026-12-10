@@ -3,10 +3,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.StringJoiner;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-
 
 public class Assembler {
     private static final Pattern ROW = Pattern.compile("- +\\[([^\\[\\]]*)\\]");
@@ -22,14 +20,14 @@ public class Assembler {
             System.exit(1);
         }
         try {
-            List<int[]> program = readProgram(Path.of(args[0]));
-            if (test) {
-                for (int[] command : program) {
-                    System.out.println(format(command));
-                }
-            } else {
-                System.out.println("Команд разобрано: " + program.size());
+            Path input = Path.of(args[0]);
+            Path output = Path.of(args[1]);
+            if (Files.exists(output) && Files.isSameFile(input, output)) {
+                throw new IllegalArgumentException("Вход и выход должны быть разными файлами");
             }
+            List<int[]> program = readProgram(input);
+            BinaryWriter.write(output, program, test);
+            System.out.println("Ассемблировано команд: " + program.size());
         } catch (IOException | IllegalArgumentException error) {
             System.err.println("Ошибка: " + error.getMessage());
             System.exit(1);
@@ -87,13 +85,5 @@ public class Assembler {
             result[i + 1] = value;
         }
         return result;
-    }
-
-    static String format(int[] command) {
-        StringJoiner text = new StringJoiner(", ", "(", ")");
-        for (int i = 0; i < command.length; i++) {
-            text.add(FIELDS[i] + "=" + command[i]);
-        }
-        return text.toString();
     }
 }
