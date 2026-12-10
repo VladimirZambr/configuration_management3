@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<memory>
+  <cell address="100" value="12"/>
+  <cell address="101" value="300"/>
+  <cell address="102" value="47"/>
+  <cell address="103" value="12"/>
+  <cell address="104" value="300"/>
+  <cell address="105" value="47"/>
+</memory>
