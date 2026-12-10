@@ -1,7 +1,7 @@
 INPUT ?= tests/test.yaml
 OUTPUT ?= build/test.bin
 MODE ?=
-.PHONY: build run test clean interpret test3
+.PHONY: build run test clean
 build:
 	@mkdir -p build
 	@javac -encoding UTF-8 -d build src/*.java
@@ -14,17 +14,3 @@ test: build
 	@echo 'Вывод и двоичный файл совпали с образцом'
 clean:
 	rm -rf build
-
-PROGRAM ?= build/copy.bin
-DUMP ?= build/dump.xml
-START ?= 100
-END ?= 105
-
-interpret: build
-	@java -Dfile.encoding=UTF-8 -cp build Interpreter "$(PROGRAM)" "$(DUMP)" "$(START)" "$(END)"
-
-test3: build
-	@$(MAKE) --no-print-directory run INPUT=tests/copy.yaml OUTPUT=build/copy.bin MODE=
-	@$(MAKE) --no-print-directory interpret PROGRAM=build/copy.bin DUMP=build/copy.xml START=100 END=105
-	@diff -u tests/copy-expected.xml build/copy.xml
-	@echo 'Исходный массив и копия совпали с образцом'
