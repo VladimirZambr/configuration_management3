@@ -86,6 +86,7 @@ public class Interpreter {
             case LOAD: return new int[]{a, b, bits(word, 7, 11)};
             case READ: return new int[]{a, b, bits(word, 7, 27)};
             case STORE: return new int[]{a, b, bits(word, 7, 10), bits(word, 17, 4)};
+            case LE: return new int[]{a, b, bits(word, 7, 4), bits(word, 11, 27)};
             default: throw new IllegalArgumentException("Неизвестный код операции: " + a);
         }
     }
@@ -99,6 +100,13 @@ public class Interpreter {
             case STORE:
                 int target = address(registers[fields[3]] + c);
                 memory.put(target, registers[b]);
+                break;
+            case LE:
+                int leftAddress = address(registers[c]);
+                long leftValue = memory.getOrDefault(leftAddress, 0L);
+                long rightValue = memory.getOrDefault(fields[3], 0L);
+
+                registers[b] = (leftValue <= rightValue) ? 1L : 0L;
                 break;
             default: throw new IllegalArgumentException("Команда не поддерживается");
         }

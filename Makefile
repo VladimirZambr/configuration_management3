@@ -1,7 +1,7 @@
 INPUT ?= tests/test.yaml
 OUTPUT ?= build/test.bin
 MODE ?=
-.PHONY: build run test clean interpret test3
+.PHONY: build run test clean interpret test3 test4
 build:
 	@mkdir -p build
 	@javac -encoding UTF-8 -d build src/*.java
@@ -28,3 +28,9 @@ test3: build
 	@$(MAKE) --no-print-directory interpret PROGRAM=build/copy.bin DUMP=build/copy.xml START=100 END=105
 	@diff -u tests/copy-expected.xml build/copy.xml
 	@echo 'Исходный массив и копия совпали с образцом'
+
+test4: build
+	@$(MAKE) --no-print-directory run INPUT=tests/test4.yaml OUTPUT=build/test4.bin MODE=
+	@$(MAKE) --no-print-directory interpret PROGRAM=build/test4.bin DUMP=build/test4.xml START=110 END=112
+	@diff -u tests/test4-expected.xml build/test4.xml
+	@echo 'Команда le прошла проверки <, = и >'
